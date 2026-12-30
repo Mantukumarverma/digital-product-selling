@@ -3,6 +3,7 @@ import cors from "cors"
 import dotenv from "dotenv"
 import morgan from "morgan"
 import { connectDB } from "./config/db.js"
+import router from "./routes/auth.routes.js"
 
 dotenv.config()
 
@@ -18,6 +19,9 @@ app.get("/",(req,res)=>{
   res.send("auth service is up")
 })
 
+app.use(express.json())
+app.use(express.urlencoded({ extended: true }))
+app.use("/",router)
 app.listen(PORT,()=>{
    connectDB()
     console.log(`server is running at ${PORT}`)
